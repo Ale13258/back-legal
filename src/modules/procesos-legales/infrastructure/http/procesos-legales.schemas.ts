@@ -14,3 +14,18 @@ export const createProcesoLegalSchema = z.object({
 export const patchProcesoLegalSchema = createProcesoLegalSchema
   .omit({ cliente_id: true })
   .partial();
+
+const ymdFecha = z
+  .string()
+  .trim()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "fecha debe ser YYYY-MM-DD");
+
+export const createActuacionSchema = z.object({
+  fecha: ymdFecha,
+  descripcion: z.string().trim().min(1),
+});
+
+export const patchActuacionSchema = createActuacionSchema.partial().refine(
+  (v) => v.fecha !== undefined || v.descripcion !== undefined,
+  { message: "Indica al menos fecha o descripcion" },
+);

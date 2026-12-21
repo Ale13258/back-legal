@@ -14,7 +14,13 @@ metricsRouter.get("/dashboard", async (_req, res, next) => {
         _sum: { valor_pagado: true },
       }),
       prisma.cliente.count({ where: { is_active: true } }),
-      prisma.procesoLegal.count({ where: { estado: "activa", deleted_at: null } }),
+      prisma.procesoLegal.count({
+        where: {
+          deleted_at: null,
+          estado: { in: ["activa", "en_proceso"] },
+          cuenta: { deleted_at: null },
+        },
+      }),
     ]);
 
     res.json({

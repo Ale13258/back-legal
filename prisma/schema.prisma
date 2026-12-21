@@ -395,9 +395,31 @@ model ProcesoLegal {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
+  actuaciones ActuacionJuridica[]
+
   @@index([cuenta_id], map: "idx_procesos_legales_cuenta_id")
   @@index([deleted_at], map: "idx_procesos_legales_deleted_at")
   @@map("procesos_legales")
+}
+
+/// Actuación / hito del historial jurídico del radicado.
+model ActuacionJuridica {
+  id               String       @id @default(uuid())
+  proceso_legal_id String
+  proceso_legal    ProcesoLegal @relation(fields: [proceso_legal_id], references: [id], onDelete: Cascade)
+
+  fecha       DateTime @db.Date
+  descripcion String   @db.Text
+
+  /// Soft delete: conserva la fila para auditoría y la excluye del timeline.
+  deleted_at DateTime?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([proceso_legal_id, fecha], map: "idx_actuaciones_proceso_fecha")
+  @@index([deleted_at], map: "idx_actuaciones_juridicas_deleted_at")
+  @@map("actuaciones_juridicas")
 }
 
 enum TipoGestion {

@@ -12,9 +12,13 @@ import {
 const etapaSchema = z.enum(ETAPA_PROCESO_VALUES);
 
 describe("etapa-proceso", () => {
-  it("define 13 etapas en orden del flujo", () => {
-    assert.equal(ETAPAS_PROCESO_ORDENADAS.length, 13);
+  it("define 18 etapas en orden del flujo", () => {
+    assert.equal(ETAPAS_PROCESO_ORDENADAS.length, 18);
     assert.equal(ETAPAS_PROCESO_ORDENADAS[0]?.value, "radicacion");
+    assert.ok(ETAPAS_PROCESO_ORDENADAS.some((e) => e.value === "admision"));
+    assert.ok(ETAPAS_PROCESO_ORDENADAS.some((e) => e.value === "recurso"));
+    assert.ok(ETAPAS_PROCESO_ORDENADAS.some((e) => e.value === "traslado"));
+    assert.ok(ETAPAS_PROCESO_ORDENADAS.some((e) => e.value === "otro"));
     assert.equal(ETAPAS_PROCESO_ORDENADAS.at(-1)?.value, "terminacion");
   });
 
